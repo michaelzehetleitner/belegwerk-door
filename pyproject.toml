@@ -1,0 +1,40 @@
+[project]
+name = "belegwerk-door"
+version = "0.1.0"
+description = "FastMCP search, read, and cite tools for Belegwerk indexes"
+authors = [
+    { name = "Michael Zehetleitner" }
+]
+license = "AGPL-3.0-only"
+requires-python = ">=3.12"
+dependencies = [
+    "belegwerk-search",
+    "mcp>=1.0,<2",
+]
+
+[project.scripts]
+bw-door = "belegwerk_door.server:main"
+
+[project.urls]
+Issues = "https://github.com/michaelzehetleitner/belegwerk-door/issues"
+
+[build-system]
+requires = ["uv_build>=0.9.6,<0.10.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+belegwerk-search = { path = "../belegwerk-search", editable = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.16.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+extend-exclude = ["*.md", "docs"]
+target-version = "py312"
+line-length = 100
